@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4 mx-auto p-4" style="max-width: 900px;">
+    
+    <!-- Blog Title -->
+    <h1 class="text-primary fw-bold mb-3"><%= blog.title %></h1>
+    
+    <!-- Blog Author -->
+    <p class="text-muted mb-4">By <span class="fw-semibold"><%= blog.author.name %></span></p>
+
+    <!-- Blog Image -->
+    <% if (blog.image) { %>
+      <img src="/uploads/blogs/<%= blog.image %>" 
+           class="img-fluid rounded mb-4" 
+           style="max-height: 400px; width: 100%; object-fit: cover;" 
+           alt="Blog Image">
+    <% } %>
+
+    <!-- Blog Content -->
+    <p class="text-dark fs-5"><%= blog.content %></p>
+
+    <!-- Back Button -->
+    <div class="mt-4">
+      <a href="/blogs" class="btn btn-primary px-4">
+        Back to Blogs
+      </a>
+    </div>
+  </div>
+</div>

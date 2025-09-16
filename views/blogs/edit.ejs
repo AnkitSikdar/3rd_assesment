@@ -1,0 +1,51 @@
+<div class="container mt-5">
+  <div class="card shadow-lg rounded-4 p-4 mx-auto" style="max-width: 600px;">
+    <h1 class="text-center text-primary mb-4 fw-bold">Edit Blog</h1>
+
+    <form action="/blogs/edit/<%= blog._id %>" method="POST" enctype="multipart/form-data">
+      
+      <!-- Blog Title -->
+      <div class="mb-3">
+        <input type="text" 
+               name="title" 
+               value="<%= blog.title %>" 
+               class="form-control" 
+               placeholder="Title" 
+               required>
+      </div>
+
+      <!-- Blog Content -->
+      <div class="mb-3">
+        <textarea name="content" 
+                  class="form-control" 
+                  placeholder="Content" 
+                  rows="6" 
+                  required><%= blog.content %></textarea>
+      </div>
+
+      <!-- Blog Image Upload -->
+      <div class="mb-3">
+        <label class="form-label">Upload New Image</label>
+        <input type="file" 
+               name="image" 
+               class="form-control">
+      </div>
+
+      <!-- Existing Image Preview -->
+      <% if (blog.image) { %>
+        <div class="mb-3 text-center">
+          <p class="fw-semibold text-muted mb-2">Current Image:</p>
+          <img src="/uploads/blogs/<%= blog.image %>" 
+               class="img-thumbnail rounded" 
+               style="width: 130px; height: 130px; object-fit: cover;" 
+               alt="Blog Image">
+        </div>
+      <% } %>
+
+      <!-- Update Button -->
+      <button type="submit" class="btn btn-primary w-100 py-2">
+        Update Blog
+      </button>
+    </form>
+  </div>
+</div>

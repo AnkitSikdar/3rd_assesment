@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blog & User Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex flex-col">
+    <nav
+      class="bg-blue-600 p-4 text-white flex justify-between items-center shadow-md"
+    >
+      <div class="flex items-center space-x-4">
+        <a href="/" class="font-bold text-xl hover:text-gray-200">BlogApp</a>
+        <% if (user) { %>
+        <a href="/dashboard" class="hover:text-gray-200">Dashboard</a>
+        <a href="/blogs" class="hover:text-gray-200">Blogs</a>
+        <% if (user.role === 'admin') { %>
+        <a href="/users" class="hover:text-gray-200">Users</a>
+        <% } %> <% } %>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <% if (user) { %>
+        <span class="mr-4 font-semibold"
+          >Hello, <%= user.name %> (<%= user.role %>)</span
+        >
+        <a
+          href="/logout"
+          class="bg-red-500 px-3 py-1 rounded hover:bg-red-600 transition"
+          >Logout</a
+        >
+        <% } else { %>
+        <a
+          href="/login"
+          class="bg-green-500 px-3 py-1 rounded hover:bg-green-600 transition"
+          >Login</a
+        >
+        <a
+          href="/register"
+          class="bg-yellow-500 px-3 py-1 rounded hover:bg-yellow-600 transition"
+          >Register</a
+        >
+        <% } %>
+      </div>
+    </nav>
+
+    <% if (success_msg && success_msg.length > 0) { %>
+    <div
+      class="alert alert-success alert-dismissible fade show text-center"
+      role="alert"
+    >
+      <%= success_msg %>
+    </div>
+    <% } %> <% if (error_msg && error_msg.length > 0) { %>
+    <div
+      class="alert alert-danger alert-dismissible fade show text-center"
+      role="alert"
+    >
+      <%= error_msg %>
+    </div>
+    <% } %>
+
+    <main class="flex-1 container mx-auto px-4 pb-6"><%- body %></main>
+
+    <footer class="bg-blue-600 text-white p-4 text-center mt-auto">
+      &copy; <%= new Date().getFullYear() %> Blog & User Management
+    </footer>
+  </body>
+</html>
