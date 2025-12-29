@@ -64,9 +64,10 @@
                 </h5>
 
                 <!-- Blog Author -->
-                <p class="card-text text-muted small mb-2">
-                  By <%= blog.author.name %>
-                </p>
+               <!-- Blog Author -->
+<p class="card-text text-muted small mb-2">
+  By <%= blog.author?.name || 'Unknown Author' %>
+</p>
 
                 <!-- Blog Snippet -->
                 <p class="card-text text-secondary flex-grow-1">

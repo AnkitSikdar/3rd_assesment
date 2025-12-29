@@ -60,14 +60,21 @@
 
               <!-- Blog Author -->
               <p class="card-text text-muted small mb-3">
-                By <span class="fw-semibold"><%= blog.author.name %></span>
+               By <span class="fw-semibold"><%= blog.author?.name || 'Unknown Author' %></span>
               </p>
 
               <!-- Action Links -->
               <div class="mt-auto d-flex align-items-center">
                 <a href="/blogs/<%= blog._id %>" class="btn btn-link text-primary p-0 me-3">View</a>
 
-                <% if (user && (user.role === 'admin' || blog.author._id.toString() === user._id)) { %>
+              <% if (
+  user &&
+  (
+    user.role === 'admin' ||
+    (blog.author && blog.author._id.toString() === user._id)
+  )
+) { %>
+
                   <a href="/blogs/edit/<%= blog._id %>" class="btn btn-link text-warning p-0 me-3">Edit</a>
                   <a href="/blogs/delete/<%= blog._id %>" class="btn btn-link text-danger p-0"
                      onclick="return confirm('Are you sure you want to delete this blog?');">

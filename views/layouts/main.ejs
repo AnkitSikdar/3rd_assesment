@@ -3,68 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <title>Blog & User Management</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body class="bg-gray-100 min-h-screen flex flex-col">
-    <nav
-      class="bg-blue-600 p-4 text-white flex justify-between items-center shadow-md"
-    >
-      <div class="flex items-center space-x-4">
-        <a href="/" class="font-bold text-xl hover:text-gray-200">BlogApp</a>
-        <% if (user) { %>
-        <a href="/dashboard" class="hover:text-gray-200">Dashboard</a>
-        <a href="/blogs" class="hover:text-gray-200">Blogs</a>
-        <% if (user.role === 'admin') { %>
-        <a href="/users" class="hover:text-gray-200">Users</a>
-        <% } %> <% } %>
-      </div>
+  <body class="bg-gray-50 min-h-screen flex flex-col font-sans">
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-green-600 to-indigo-600 shadow-lg">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-6">
+          <a href="/" class="text-white font-extrabold text-2xl hover:text-gray-200 transition">
+            BlogApp
+          </a>
+          <% if (user) { %>
+          <a href="/dashboard" class="text-white hover:text-gray-200 transition">Dashboard</a>
+          <a href="/blogs" class="text-white hover:text-gray-200 transition">Blogs</a>
+          <% if (user.role === 'admin') { %>
+          <a href="/users" class="text-white hover:text-gray-200 transition">Users</a>
+          <% } %>
+          <% } %>
+        </div>
 
-      <div class="flex items-center space-x-2">
-        <% if (user) { %>
-        <span class="mr-4 font-semibold"
-          >Hello, <%= user.name %> (<%= user.role %>)</span
-        >
-        <a
-          href="/logout"
-          class="bg-red-500 px-3 py-1 rounded hover:bg-red-600 transition"
-          >Logout</a
-        >
-        <% } else { %>
-        <a
-          href="/login"
-          class="bg-green-500 px-3 py-1 rounded hover:bg-green-600 transition"
-          >Login</a
-        >
-        <a
-          href="/register"
-          class="bg-yellow-500 px-3 py-1 rounded hover:bg-yellow-600 transition"
-          >Register</a
-        >
-        <% } %>
+        <div class="flex items-center space-x-3">
+          <% if (user) { %>
+          <span class="text-white font-medium">Hello, <%= user.name %> (<%= user.role %>)</span>
+          <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow transition">
+            Logout
+          </a>
+          <% } else { %>
+          <a href="/login" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow transition">
+            Login
+          </a>
+          <a href="/register" class="bg-yellow-400 hover:bg-yellow-500 text-white px-4 py-2 rounded-lg shadow transition">
+            Register
+          </a>
+          <% } %>
+        </div>
       </div>
     </nav>
 
+    <!-- Flash messages -->
     <% if (success_msg && success_msg.length > 0) { %>
-    <div
-      class="alert alert-success alert-dismissible fade show text-center"
-      role="alert"
-    >
-      <%= success_msg %>
-    </div>
-    <% } %> <% if (error_msg && error_msg.length > 0) { %>
-    <div
-      class="alert alert-danger alert-dismissible fade show text-center"
-      role="alert"
-    >
-      <%= error_msg %>
+    <div class="container mx-auto px-6 mt-6">
+      <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow text-center">
+        <%= success_msg %>
+      </div>
     </div>
     <% } %>
 
-    <main class="flex-1 container mx-auto px-4 pb-6"><%- body %></main>
+    <% if (error_msg && error_msg.length > 0) { %>
+    <div class="container mx-auto px-6 mt-6">
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow text-center">
+        <%= error_msg %>
+      </div>
+    </div>
+    <% } %>
 
-    <footer class="bg-blue-600 text-white p-4 text-center mt-auto">
-      &copy; <%= new Date().getFullYear() %> Blog & User Management
+    <!-- Main Content -->
+    <main class="flex-1 container mx-auto px-6 py-8">
+      <%- body %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 text-center mt-auto shadow-inner">
+      &copy; <%= new Date().getFullYear() %> Blog & User Management. All Rights Reserved.
     </footer>
   </body>
 </html>
